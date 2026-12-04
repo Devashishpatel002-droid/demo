@@ -1,14 +1,13 @@
 import './App.css';
-import Navbar from './Navbar';
+import Navbar from './NavBar';
 import Textforn from './Textforn';
-// import About from './About';
+import About from './About';
 import React, { useState } from 'react';
 import Alert from './Alert';
-// import {
-//   BrowserRouter as Router,
-//   Routes,
-//   Route
-// } from 'react-router-dom';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route } from 'react-router-dom';
 
 function App() {
   const [mode, setMode] = useState('light');
@@ -52,7 +51,7 @@ function App() {
 
   return (
     <>
-      {/* <Router> */}
+      <Router basename={import.meta.env.BASE_URL}>
         <Navbar
           title="TextUtils"
           mode={mode}
@@ -64,23 +63,26 @@ function App() {
         <Alert alert={alert} />
 
         <div className="container my-3">
-           {/* <Routes> */}
-            {/* <Route exact path="/about" element={<About />} /> */}
+            <Routes> 
+             <Route  path="/about" element={<About />} 
+             /> 
 
-            {/* <Route
-              exact path="/"
-              element={ */}
+            <Route
+               path="/"
+              element={ 
                 <Textforn
                   showAlert={showAlert}
                   heading="Enter the text to analyze below"
-                  mode={mode}/>
+                  mode={mode}
+                  mode1={mode1}
+                  />
                 
-              {/* }
+              }
             />
           </Routes>
        
-      </Router>  */}
        </div>
+      </Router> 
     </>
   );
 }

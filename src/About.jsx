@@ -109,6 +109,6 @@ export default function About() {
           {btnText}
         </button>
       </div>
-    </div>
+    </div>  
   );
 }
