@@ -1,90 +1,46 @@
-import './App.css';
-import Navbar from './NavBar';
-import Textforn from './Textforn';
-import About from './About';
-import React, { useState } from 'react';
-import Alert from './Alert';
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route } from 'react-router-dom';
+import { useEffect, useState } from 'react'
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import Navbar from './NavBar.jsx'
+import TextForm from './Textforn.jsx'
+import Alert from './Alert.jsx'
+import About from './About.jsx'
 
-function App() {
-  const [mode, setMode] = useState('light');
-  const [mode1, setMode1] = useState('green');
-  const [alert, setAlert] = useState(null);
+export default function App() {
+  const [theme, setTheme] = useState('light')
+  const [alert, setAlert] = useState(null)
+  const [text, setText] = useState('')
+  const dark = theme === 'dark' || theme === 'red'
 
-  const showAlert = (message, type) => {
-    setAlert({
-      msg: message,
-      type: type
-    });
+  useEffect(() => {
+    if (!alert) return
+    const timer = setTimeout(() => setAlert(null), alert.type === 'warning' ? 6000 : 2000)
+    return () => clearTimeout(timer)
+  }, [alert])
 
-    setTimeout(() => {
-      setAlert(null);
-    }, 1500);
-  };
+  function showAlert(msg, type = 'success') {
+    setAlert({ msg, type })
+  }
 
-  const toggleMode = () => {
-    if (mode === 'light') {
-      setMode('dark');
-      document.body.style.backgroundColor = '#042743';
-      showAlert('Dark mode has been enabled', 'success');
-    } else {
-      setMode('light');
-      document.body.style.backgroundColor = '#8fbaddc7';
-      showAlert('Light mode has been enabled', 'success');
-    }
-  };
-
-  const toggleMode1 = () => {
-    if (mode1 === 'green') {
-      setMode1('red');
-      document.body.style.backgroundColor = '#810e0ec7';
-      showAlert('Red mode has been enabled', 'success');
-    } else {
-      setMode1('green');
-      document.body.style.backgroundColor = '#0cbb78';
-      showAlert('Green mode has been enabled', 'success');
-    }
-  };
+  function changeTheme(next) {
+    setTheme(next)
+    showAlert(`${next[0].toUpperCase() + next.slice(1)} mode enabled.`)
+  }
 
   return (
-    <>
-      <Router basename={import.meta.env.BASE_URL}>
-        <Navbar
-          title="TextUtils"
-          mode={mode}
-          mode1={mode1}
-          toggleMode={toggleMode}
-          toggleMode1={toggleMode1}
-        />
-
-        <Alert alert={alert} />
-
-        <div className="container my-3">
-            <Routes> 
-             <Route  path="/about" element={<About />} 
-             /> 
-
-            <Route
-               path="/"
-              element={ 
-                <Textforn
-                  showAlert={showAlert}
-                  heading="Enter the text to analyze below"
-                  mode={mode}
-                  mode1={mode1}
-                  />
-                
-              }
-            />
+    <HashRouter>
+      <div className={`app theme-${theme}`} data-bs-theme={dark ? 'dark' : 'light'}>
+        <Navbar title="TextUtils" theme={theme} changeTheme={changeTheme} />
+        <Alert alert={alert} dismiss={() => setAlert(null)} />
+        <main className="container py-4">
+          <Routes>
+            <Route path="/" element={
+              <TextForm text={text} setText={setText} showAlert={showAlert}
+                heading="Enter the text to analyze below" />
+            } />
+            <Route path="/about" element={<About theme={theme} changeTheme={changeTheme} />} />
           </Routes>
-       
-       </div>
-      </Router> 
-    </>
-  );
+        </main>
+      </div>
+    </HashRouter>
+  )
 }
-
-export default App;

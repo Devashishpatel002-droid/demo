@@ -1,114 +1,24 @@
-import React, { useState } from 'react';
+import DarkMode from './DarkMode.jsx'
 
-export default function About() {
-  const [myStyle, setMyStyle] = useState({
-    color: '#ffffff',
-    backgroundColor: '#000000'
-  });
-
-  const [btnText, setBtnText] = useState('Enable Light Mode');
-
-  const toggleStyle = () => {
-    if (myStyle.color === '#ffffff') {
-      setMyStyle({
-        color: '#000000',
-        backgroundColor: '#ffffff'
-      });
-
-      setBtnText('Enable Dark Mode');
-    } else {
-      setMyStyle({
-        color: '#ffffff',
-        backgroundColor: '#000000'
-      });
-
-      setBtnText('Enable Light Mode');
-    }
-  };
-
+export default function About({ theme, changeTheme }) {
   return (
-    <div className="container my-3">
-      <h1>About us</h1>
-
-      <div className="accordion" style={myStyle}>
-        <details className="accordion-item" name="accordionExample" open>
-          <summary className="accordion-header" style={myStyle}>
-            Accordion Item #1
-            <svg
-              className="accordion-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m2 5 6 6 6-6" />
-            </svg>
-          </summary>
-
-          <div className="accordion-body" style={myStyle}>
-            <strong>This is the first item’s accordion body.</strong> It is
-            shown by default because the <code>open</code> attribute is
-            present.
-          </div>
+    <>
+      <h1>About TextUtils</h1>
+      <div className="accordion">
+        <details className="accordion-item" name="about" open>
+          <summary>What can I do with TextUtils?</summary>
+          <p className="accordion-body">Change letter case, remove extra spaces, copy your text or clear the editor.</p>
         </details>
-
-        <details className="accordion-item" name="accordionExample">
-          <summary className="accordion-header" style={myStyle}>
-            Accordion Item #2
-            <svg
-              className="accordion-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m2 5 6 6 6-6" />
-            </svg>
-          </summary>
-
-          <div className="accordion-body" style={myStyle}>
-            <strong>This is the second item’s accordion body.</strong> The{' '}
-            <code>name</code> attribute groups this with other accordion
-            items.
-          </div>
+        <details className="accordion-item" name="about">
+          <summary>How are words counted?</summary>
+          <p className="accordion-body">Spaces, tabs and line breaks separate words. Reading time assumes 125 words per minute.</p>
         </details>
-
-        <details className="accordion-item" name="accordionExample">
-          <summary className="accordion-header" style={myStyle}>
-            Accordion Item #3
-            <svg
-              className="accordion-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m2 5 6 6 6-6" />
-            </svg>
-          </summary>
-
-          <div className="accordion-body" style={myStyle}>
-            <strong>This is the third item’s accordion body.</strong> This
-            exclusive accordion behavior is built into the browser.
-          </div>
+        <details className="accordion-item" name="about">
+          <summary>Where is my text saved?</summary>
+          <p className="accordion-body">Your text stays in this tab while you switch pages. Copy it before refreshing or closing the tab.</p>
         </details>
       </div>
-
-      <div className="container my-4">
-        <button
-          onClick={toggleStyle}
-          type="button"
-          className="btn btn-primary"
-        >
-          {btnText}
-        </button>
-      </div>
-    </div>  
-  );
+      <DarkMode button theme={theme} changeTheme={changeTheme} />
+    </>
+  )
 }

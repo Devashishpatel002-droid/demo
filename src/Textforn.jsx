@@ -1,62 +1,49 @@
-import React, { useState } from 'react'
+import { useRef } from 'react'
 
-export default function TextForm(props) {
-    const handleUpClick = () => {
-        let newText = text.toUpperCase();
-        setText(newText)
-        props.showAlert("convert into uppercase!","success")
+export default function TextForm({ text, setText, heading, showAlert }) {
+  const editor = useRef(null)
+  const words = text.match(/\S+/g)?.length ?? 0
+  const seconds = Math.ceil(words * 60 / 125)
+
+  function update(value, message) {
+    setText(value)
+    showAlert(message)
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text)
+      showAlert('Text copied.')
+    } catch {
+      editor.current?.select()
+      showAlert('Clipboard unavailable. Select Copy or press Ctrl+C (Cmd+C on Mac).', 'warning')
     }
+  }
 
-    const handleLoClick = () => {
-        let newText = text.toLowerCase();
-        setText(newText)
-        props.showAlert("convert into lowercase!","success")
-    }
+  function removeSpaces() {
+    const cleaned = text.replace(/[ \t]+/g, ' ').replace(/^ | $/gm, '')
+    update(cleaned, 'Extra spaces removed.')
+  }
 
-    const handleClearClick = () => {
-        let newText = '';
-        setText(newText);
-    }
-
-    const handleOnChange = (event) => {
-        setText(event.target.value)
-    }
-
-    // Credits: A
-    const handleCopy = () => {
-        var text = document.getElementById("myBox");
-        text.select();
-        navigator.clipboard.writeText(text.value);
-    }
-
-    // Credits: Coding Wala
-    const handleExtraSpaces = () => {
-        let newText = text.split(/[ ]+/);
-        setText(newText.join(" "));
-    }
-
-    const [text, setText] = useState('');
-
-    return (
-        <>
-            <div className="container" style={{ color: props.mode === 'dark' ? 'white' : '#042743' }}>
-                <h1>{props.heading}</h1>
-                <div className="mb-3">
-                    <textarea className="form-control" value={text} onChange={handleOnChange} style={{ backgroundColor: props.mode === 'dark' ? 'grey' : 'white', color: props.mode === 'dark' ? 'white' : '#042743' }} id="myBox" rows="8"></textarea>
-                </div>
-                <button className="btn btn-primary mx-1" style={{backgroundColor: props.mode=== 'dark' ? 'white' : '#042743',color: props.mode === 'dark' ? 'black' : '#ffffff'}}onClick={handleUpClick}>Convert to Uppercase</button>
-                <button className="btn btn-primary mx-1" style={{backgroundColor: props.mode=== 'dark' ? 'white' : '#042743',color: props.mode === 'dark' ? 'black' : '#ffffff'}}onClick={handleLoClick}>Convert to Lowercase</button>
-                <button className="btn btn-primary mx-1" style={{backgroundColor: props.mode=== 'dark' ? 'white' : '#042743',color: props.mode === 'dark' ? 'black' : '#ffffff'}}onClick={handleClearClick}>Clear Text</button> 
-                <button className="btn btn-primary mx-1" style={{backgroundColor: props.mode=== 'dark' ? 'white' : '#042743',color: props.mode === 'dark' ? 'black' : '#ffffff'}}onClick={handleCopy}>Copy Text</button>
-                <button className="btn btn-primary mx-1" style={{backgroundColor: props.mode=== 'dark' ? 'white' : '#042743',color: props.mode === 'dark' ? 'black' : '#ffffff'}}onClick={handleExtraSpaces}>Remove Extra Spaces</button>
-            </div>
-            <div className="container my-3" style={{ color: props.mode === 'dark' ? 'white' : '#042743' }}>
-                <h2>Your text summary</h2>
-                <p>{text.split("  ").length-1} words and {text.length} characters</p>
-                <p>{0.008 * text.split(" ").length} Minutes read</p>
-                <h2>Preview</h2>    
-                <p>{text.length > 0 ? text : "Enter something in the textbox above to preview it here"}</p>
-            </div>
-        </>
-    )
+  return (
+    <>
+      <h1><label htmlFor="myBox">{heading}</label></h1>
+      <textarea id="myBox" className="form-control mb-3" ref={editor} rows={8}
+        value={text} onChange={event => setText(event.target.value)} />
+      <fieldset className="d-flex flex-wrap gap-2" disabled={!text} aria-label="Text actions">
+        <button className="btn btn-primary" onClick={() => update(text.toUpperCase(), 'Converted to uppercase.')}>Convert to Uppercase</button>
+        <button className="btn btn-primary" onClick={() => update(text.toLowerCase(), 'Converted to lowercase.')}>Convert to Lowercase</button>
+        <button className="btn btn-primary" onClick={() => update('', 'Text cleared.')}>Clear Text</button>
+        <button className="btn btn-primary" onClick={copy}>Copy Text</button>
+        <button className="btn btn-primary" onClick={removeSpaces}>Remove Extra Spaces</button>
+      </fieldset>
+      <section className="my-4">
+        <h2>Your text summary</h2>
+        <p>{words} {words === 1 ? 'word' : 'words'} and {text.length} {text.length === 1 ? 'character' : 'characters'}</p>
+        <p>Estimated reading time: {Math.floor(seconds / 60)} min {seconds % 60} sec</p>
+        <h2>Preview</h2>
+        <p className="preview">{text || 'Enter something in the textbox above to preview it here.'}</p>
+      </section>
+    </>
+  )
 }

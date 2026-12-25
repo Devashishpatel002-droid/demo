@@ -1,44 +1,36 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { Link } from 'react-router-dom';
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import DarkMode from './DarkMode.jsx'
 
-export default function Navbar(props) {
-    return (
-        <nav className={`navbar navbar-expand-lg navbar-${props.mode} bg-${props.mode}`}>
-            <div className="container-fluid">
-                <Link className="navbar-brand" to="/">{props.title}</Link> 
-                <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span className="navbar-toggler-icon"></span>
-                </button>
-                <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li className="nav-item">
-                            <Link className="nav-link active" aria-current="page" to="/">Home</Link>
-                        </li>
-                         <li className="nav-item">
-                            <Link className="nav-link" to="/about">{props.aboutText}</Link>
-                        </li> 
-                    </ul>
-                    <div className={`form-check form-switch text-${props.mode === 'light' ? 'dark' : 'light'}`}>
-                        <input className="form-check-input"
-                         checked={props.mode === 'dark'} 
-                         onChange={props.toggleMode} 
-                         type="checkbox" 
-                         id="flexSwitchCheckDefault" />
-                        <label className="form-check-label" htmlFor="flexSwitchCheckDefault">Enable DarkMode</label>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    )
+export default function Navbar({ title, aboutText = 'About', theme, changeTheme }) {
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+
+  return (
+    <nav className="navbar navbar-expand-lg bg-body">
+      <div className="container">
+        <Link className="navbar-brand fw-bold" to="/" onClick={close}>{title}</Link>
+        <button className="navbar-toggler" type="button" onClick={() => setOpen(!open)}
+          aria-controls="menu" aria-expanded={open} aria-label="Toggle navigation">
+          <span className="navbar-toggler-icon" />
+        </button>
+        <div id="menu" className={`collapse navbar-collapse${open ? ' show' : ''}`}>
+          <div className="navbar-nav me-auto">
+            <NavLink className="nav-link" to="/" end onClick={close}>Home</NavLink>
+            <NavLink className="nav-link" to="/about" onClick={close}>{aboutText}</NavLink>
+          </div>
+          <div className="d-flex gap-3 align-items-center py-2">
+            <select className="form-select form-select-sm w-auto" aria-label="Theme"
+              value={theme} onChange={event => changeTheme(event.target.value)}>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="green">Green</option>
+              <option value="red">Red</option>
+            </select>
+            <DarkMode theme={theme} changeTheme={changeTheme} />
+          </div>
+        </div>
+      </div>
+    </nav>
+  )
 }
-
-Navbar.propTypes = {
-    title: PropTypes.string.isRequired,
-    aboutText: PropTypes.string.isRequired
-}
-
-Navbar.defaultProps = {
-    title: 'Set title here',
-    aboutText: 'About'
-};

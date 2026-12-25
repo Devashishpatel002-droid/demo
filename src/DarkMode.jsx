@@ -1,35 +1,18 @@
-import React, {useState} from 'react'
-
-export default function DarkMode() {
-    const[mystyle,setMyStyle]= useState( {
-        color:'white',
-        backgroundColor:'black'
-        
-      }) ;
-      const[btntext,setBtnText] = useState("Enable Light Mode")
-      
-     const toggleStyle=()=>{
-     if( mystyle.color=='white'){
-      setMyStyle({
-        color:'black',
-        backgroundColor:'white'
-      });
-      setBtnText("Enable Dark Mode")
-    }
-      else{
-        setMyStyle({
-        color:'white',
-        backgroundColor:'black'
-      });
-      setBtnText("Enable Light Mode");
-    
-      }
-       };
+export default function DarkMode({ theme, changeTheme, button = false }) {
+  const enabled = theme === 'dark'
+  const toggle = () => changeTheme(enabled ? 'light' : 'dark')
+  if (button) {
+    return (
+      <button type="button" className="btn btn-primary my-4" onClick={toggle}>
+        Enable {enabled ? 'Light' : 'Dark'} Mode
+      </button>
+    )
+  }
   return (
-    <div>
-      <div className="container my-4"> 
-      <button onClick={toggleStyle} type="button" className="theme-primary btn-solid btn-styled">{btntext}</button>
- </div>
+    <div className="form-check form-switch mb-0">
+      <input id="darkMode" className="form-check-input" type="checkbox"
+        role="switch" checked={enabled} onChange={toggle} />
+      <label className="form-check-label" htmlFor="darkMode">Dark mode</label>
     </div>
   )
 }
