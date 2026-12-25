@@ -1,24 +1,22 @@
-<<<<<<< HEAD
-# React + Vite
+# TextUtils
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Extract the ZIP and open the folder containing package.json in VS Code.
+Use Node.js 22.12+ or 24 LTS. In Terminal → New Terminal, run:
 
-Currently, two official plugins are available:
+    npm install
+    npm run dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Open the Local URL printed by Vite. To stop the server, press Ctrl+C.
 
-## React Compiler
+## Production
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Run `npm run build` and then `npm run preview` for a local check.
+For static hosting, publish the contents of dist. The relative asset paths
+and hash routes (e.g. #/about) support hosting under a repository subfolder.
 
-## Expanding the Oxlint configuration
+## Notes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-=======
-# Welcome to GitHub Desktop!
-
-This is your README. READMEs are where you can communicate what your project is and how to use it.
-
-Write your name on line 6, save it, and then head back to GitHub Desktop.
->>>>>>> b0d2ed3520cd574fe9e6ded9650d0eb9dcef4c8c
+Bootstrap CSS is installed through npm. The mobile menu uses React state.
+No Bootstrap CDN or additional script is needed. The editor keeps text when
+you visit About, and refreshing clears it. Clipboard access requires browser
+permission and HTTPS or localhost. If copying fails, use the manual copy shortcut.
